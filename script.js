@@ -233,3 +233,24 @@ function plusTen(){
 }
 
 addTen.addEventListener("click", plusTen );
+
+
+
+
+//            Week 2 Day 1
+const requestForm = document.getElementById("request-form");
+const nameInput = document.getElementById("request-name");
+const prizeInput = document.getElementById("request-prize");
+const requestList = document.getElementById("request-list");
+
+console.log(nameInput.value);
+
+function sendRequest(event){
+    event.preventDefault();
+    const requested = document.createElement("li")
+    requested.textContent =`${nameInput.value} want the ${prizeInput.value}`;
+    requestList.append(requested);
+    nameInput.value="";
+}
+requestForm.addEventListener("submit", sendRequest);
+
